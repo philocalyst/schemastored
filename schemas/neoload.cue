@@ -1,0 +1,5 @@
+package mypackage
+
+#Neoload: {
+	$ref: "https://raw.githubusercontent.com/Neotys-Labs/neoload-cli/master/resources/as-code.latest.schema.json"
+}

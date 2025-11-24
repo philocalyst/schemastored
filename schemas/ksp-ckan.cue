@@ -1,0 +1,5 @@
+package mypackage
+
+#Ksp_ckan: {
+	$ref: "https://raw.githubusercontent.com/KSP-CKAN/CKAN/master/CKAN.schema"
+}

@@ -1,0 +1,28 @@
+// Global Privacy Control
+//
+// Configuration for GPC, so a site can convey its support for the
+// Global Privacy Control.
+package mypackage
+
+#Gpc: {
+	@jsonschema(schema="http://json-schema.org/draft-04/schema#")
+	@jsonschema(id="https://json.schemastore.org/gpc.json")
+
+	// Global Privacy Control
+	//
+	// Indicates that the server intends to abide by GPC requests.
+	gpc!: bool
+
+	// Version
+	version?: int
+
+	// Last Update
+	//
+	// This indicates the time at which the statement of support was
+	// made, such that later changes to the meaning of the GPC
+	// standard should not affect the interpretation of the resource
+	// for legal purposes. If the member is not in a valid ISO 8601
+	// format, the last update date and time is unknown.
+	lastUpdate?: string
+	...
+}

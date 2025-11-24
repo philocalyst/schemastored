@@ -1,0 +1,5 @@
+package mypackage
+
+#Semgrep: {
+	$ref: "https://raw.githubusercontent.com/returntocorp/semgrep-interfaces/main/rule_schema_v1.yaml"
+}

@@ -1,0 +1,129 @@
+// keybindings
+//
+// Keybindings
+package mypackage
+
+import "strings"
+
+#Warp_keysets: {
+	@jsonschema(schema="http://json-schema.org/draft-07/schema#")
+	@jsonschema(id="https://json.schemastore.org/warp-keysets.json")
+	close({
+		"pane_group:add_right"?:                                 #key
+		"workspace:toggle_launch_config_palette"?:               #key
+		"workspace:show_theme_chooser"?:                         #key
+		"workspace:show_command_search"?:                        #key
+		"input:toggle_workflows"?:                               #key
+		"input:toggle_natural_language_command_search"?:         #key
+		"terminal:select_bookmark_down"?:                        #key
+		"terminal:copy_outputs"?:                                #key
+		"terminal:select_bookmark_up"?:                          #key
+		"terminal:select_all_blocks"?:                           #key
+		"terminal:clear_blocks"?:                                #key
+		"terminal:bookmark_selected_block"?:                     #key
+		"terminal:select_next_block"?:                           #key
+		"terminal:reinput_commands"?:                            #key
+		"terminal:focus_input"?:                                 #key
+		"terminal:select_previous_block"?:                       #key
+		"terminal:open_block_list_context_menu_via_keybinding"?: #key
+		"terminal:copy_commands"?:                               #key
+		"terminal:reinput_commands_with_sudo"?:                  #key
+		"terminal:open_share_modal"?:                            #key
+		"terminal:expand_block_selection_below"?:                #key
+		"terminal:expand_block_selection_above"?:                #key
+		"editor:delete_word_left"?:                              #key
+		"editor_view:fold_selected_ranges"?:                     #key
+		"editor_view:fold"?:                                     #key
+		"editor_view:unfold"?:                                   #key
+		"editor:delete_word_right"?:                             #key
+		"editor_view:select_all"?:                               #key
+		"editor_view:delete_all_left"?:                          #key
+		"editor_view:delete_all_right"?:                         #key
+		"editor_view:cmd_down"?:                                 #key
+		"editor_view:cmd_i"?:                                    #key
+		"editor_view:home"?:                                     #key
+		"editor_view:end"?:                                      #key
+		"editor_view:move_to_line_start"?:                       #key
+		"editor_view:left"?:                                     #key
+		"editor_view:clear_buffer"?:                             #key
+		"editor_view:delete"?:                                   #key
+		"editor_view:move_to_line_end"?:                         #key
+		"editor_view:right"?:                                    #key
+		"editor_view:add_next_occurrence"?:                      #key
+		"editor_view:backspace"?:                                #key
+		"editor_view:insert_newline"?:                           #key
+		"editor_view:cut_all_right"?:                            #key
+		"input:clear_screen"?:                                   #key
+		"editor_view:down"?:                                     #key
+		"editor_view:up"?:                                       #key
+		"editor_view:select_to_line_start"?:                     #key
+		"editor_view:select_left"?:                              #key
+		"editor_view:add_cursor_below"?:                         #key
+		"editor:select_to_line_end"?:                            #key
+		"editor:select_right"?:                                  #key
+		"editor_view:select_down"?:                              #key
+		"editor_view:select_up"?:                                #key
+		"editor_view:add_cursor_above"?:                         #key
+		"editor_view:clear_and_copy_lines"?:                     #key
+		"editor_view:cut_word_left"?:                            #key
+		"editor:insert_last_word_previous_command"?:             #key
+		"editor_view:move_to_paragraph_start"?:                  #key
+		"editor_view:move_backward_one_word"?:                   #key
+		"editor_view:cut_word_right"?:                           #key
+		"editor_view:move_to_paragraph_end"?:                    #key
+		"editor_view:move_forward_one_word"?:                    #key
+		"editor_view:move_backward_one_subword"?:                #key
+		"editor_view:move_forward_one_subword"?:                 #key
+		"editor_view:clear_lines"?:                              #key
+		"editor_view:move_to_buffer_start"?:                     #key
+		"editor_view:move_to_buffer_end"?:                       #key
+		"editor_view:select_left_by_word"?:                      #key
+		"editor_view:select_right_by_word"?:                     #key
+		"pane_group:navigate_down"?:                             #key
+		"pane_group:navigate_left"?:                             #key
+		"pane_group:navigate_right"?:                            #key
+		"pane_group:navigate_up"?:                               #key
+		"workspace:set_a11y_concise_verbosity_level"?:           #key
+		"workspace:set_a11y_verbose_verbosity_level"?:           #key
+		"workspace:show_settings_modal"?:                        #key
+		"workspace:show_settings_account_page"?:                 #key
+		"find:find_next_occurrence"?:                            #key
+		"workspace:toggle_command_palette"?:                     #key
+		"workspace:toggle_mouse_reporting"?:                     #key
+		"pane_group:navigate_prev"?:                             #key
+		"pane_group:navigate_next"?:                             #key
+		"pane_group:resize_down"?:                               #key
+		"workspace:show_keybinding_settings"?:                   #key
+		"pane_group:resize_left"?:                               #key
+		"pane_group:resize_right"?:                              #key
+		"pane_group:resize_up"?:                                 #key
+		"workspace:toggle_resource_center"?:                     #key
+		"pane_group:add_down"?:                                  #key
+		"pane_group:toggle_maximize_pane"?:                      #key
+		"find:find_prev_occurrence"?:                            #key
+		"workspace:toggle_navigation_palette"?:                  #key
+		"workspace:decrease_font_size"?:                         #key
+		"workspace:reset_font_size"?:                            #key
+		"workspace:activate_first_tab"?:                         #key
+		"workspace:activate_second_tab"?:                        #key
+		"workspace:activate_third_tab"?:                         #key
+		"workspace:activate_fourth_tab"?:                        #key
+		"workspace:activate_fifth_tab"?:                         #key
+		"workspace:activate_sixth_tab"?:                         #key
+		"workspace:activate_seventh_tab"?:                       #key
+		"workspace:activate_eighth_tab"?:                        #key
+		"workspace:activate_last_tab"?:                          #key
+		"workspace:increase_font_size"?:                         #key
+		"terminal:copy"?:                                        #key
+		"terminal:find"?:                                        #key
+		"terminal:paste"?:                                       #key
+		"workspace:move_tab_left"?:                              #key
+		"workspace:move_tab_right"?:                             #key
+		"workspace:activate_prev_tab"?:                          #key
+		"workspace:activate_next_tab"?:                          #key
+	})
+
+	#key: matchN(0, [null | bool | number | =~"---" | [...] | {
+		...
+	}]) & strings.MinRunes(1)
+}

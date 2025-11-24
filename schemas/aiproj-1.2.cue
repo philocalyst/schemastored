@@ -1,0 +1,309 @@
+// aiproj
+//
+// Settings for project analysis by the Application Inspector
+package mypackage
+
+import (
+	"strings"
+	"list"
+)
+
+#Aiproj_1_2: {
+	@jsonschema(schema="http://json-schema.org/draft-04/schema#")
+	@jsonschema(id="https://json.schemastore.org/aiproj-1.2.json")
+	close({
+		$schema?: string
+		Version?: "1.0" | "1.1" | "1.2"
+
+		// Black box and autocheck options
+		BlackBoxSettings?: null | close({
+			// Additional HTTP headers
+			//
+			// Dictionary of additional HTTP headers
+			AdditionalHttpHeaders?: null | [...{
+				// Header
+				Key?: string
+
+				// value
+				Value?: string
+				...
+			}]
+
+			// Whitelisted addresses
+			//
+			// Addresses, that was added in white list
+			WhiteListedAddresses?: null | [...{
+				// Address
+				//
+				// Address value
+				Address?: string
+
+				// Address format
+				//
+				// Type of address
+				Format?: "Wildcard" | "ExactMatch" | "RegExp"
+				...
+			}]
+
+			// Blacklisted addresses
+			//
+			// Addresses, that was added in black list
+			BlackListedAddresses?: null | [...{
+				// Address
+				//
+				// Address value
+				Address?: string
+
+				// Address format
+				//
+				// Type of address
+				Format?: "Wildcard" | "ExactMatch" | "RegExp"
+				...
+			}]
+
+			// Authentication options
+			Authentication?: matchN(1, [{
+				Type!: "RawCookie"
+				Cookie!: {
+					...
+				}
+				...
+			}, {
+				Type!: "Form"
+				Form!: {
+					...
+				}
+				...
+			}, {
+				Type!: "Http"
+				Http!: {
+					...
+				}
+				...
+			}, {
+				Type!: "None"
+				...
+			}, null]) & (null | close({
+				// Cookie options
+				//
+				// Cookie authentication options
+				Cookie?: null | close({
+					// Cookie
+					Cookie!: string
+
+					// Validation address
+					//
+					// Verification address
+					ValidationAddress!: string
+
+					// Validation template
+					//
+					// String to search for
+					ValidationTemplate!: string
+				})
+
+				// Form
+				//
+				// Form-based authentication options
+				Form?: matchN(>=1, [null | {
+					FormDetection!:      "Auto"
+					FormAddress!:        string
+					FormXPath?:          null | string
+					Login!:              string
+					LoginKey?:           null | string
+					Password!:           string
+					PasswordKey?:        null | string
+					ValidationTemplate!: string
+					...
+				}, null | {
+					FormDetection!:      "Manual"
+					FormAddress!:        string
+					FormXPath!:          string
+					Login!:              string
+					LoginKey!:           string
+					Password!:           string
+					PasswordKey!:        string
+					ValidationTemplate!: string
+					...
+				}]) & (null | close({
+					// Detection
+					//
+					// Type of form authentication detection
+					FormDetection?: "Auto" | "Manual"
+
+					// Sign-in form URL
+					FormAddress?: _
+
+					// Sign-in form XPath
+					FormXPath?: _
+
+					// User
+					Login?: _
+
+					// User identifier
+					LoginKey?: _
+
+					// Password
+					Password?: _
+
+					// Password identifier
+					PasswordKey?: _
+
+					// Validation template
+					//
+					// String to search for
+					ValidationTemplate?: _
+				}))
+
+				// Http
+				//
+				// HTTP Basic authentication options
+				Http?: null | close({
+					// User
+					Login!: string
+
+					// Password
+					Password!: string
+
+					// Validation address
+					ValidationAddress!: string
+				})
+
+				// Type of authentication
+				Type?: "Form" | "Http" | "RawCookie" | "None"
+			}))
+
+			// Search mode
+			Level?: "None" | "Fast" | "Full" | "Normal"
+
+			// Proxy settings
+			//
+			// Proxy server settings
+			ProxySettings?: null | close({
+				// Enabled
+				Enabled?: bool
+
+				// Address
+				Host?: null | string
+
+				// User
+				Login?: null | string
+
+				// Password
+				Password?: null | string
+
+				// Port
+				Port?: int
+
+				// Type of proxy
+				Type?: "Http" | "Socks4" | "Socks5"
+			})
+
+			// Run autocheck
+			//
+			// Autocheck vulnerabilities after scanning
+			RunAutocheckAfterScan?: bool
+
+			// Scan scope
+			ScanScope?: "Domain" | "Folder" | "Path"
+
+			// Website address
+			Site?: string
+
+			// Check ssl connection
+			SslCheck?: bool
+		})
+
+		// Custom parameters
+		//
+		// Custom kernel startup parameters
+		CustomParameters?: null | string
+
+		// .NET scan options
+		DotNetSettings?: null | close({
+			// Type of application
+			ProjectType?: "None" | "Solution" | "WebSite"
+
+			// Solution file
+			//
+			// Path to a solution or project
+			SolutionFile?: null | string
+		})
+
+		// Java scan options
+		JavaSettings?: null | close({
+			// JVM start options
+			Parameters?: null | string
+
+			// Unpack custom JAR files
+			UnpackUserPackages?: bool
+
+			// Prefixes of custom packages
+			UserPackagePrefixes?: null | string
+
+			// JDK version
+			Version?: "8" | "11" | "17"
+		})
+
+		// Mail settings
+		//
+		// Report mailing options
+		MailingProjectSettings?: matchN(1, [{
+			Enabled!:         true
+			MailProfileName!: strings.MinRunes(1)
+			EmailRecipients!: list.MaxItems(10) & [_, ...]
+			...
+		}, null | {
+			Enabled!:         false
+			MailProfileName?: null | string
+			EmailRecipients?: list.MaxItems(10) & [...]
+			...
+		}]) & (null | close({
+			// Send a report by email after scanning
+			Enabled?: bool
+
+			// Email profile name
+			MailProfileName?: null | string
+
+			// List of recipients
+			EmailRecipients?: [...string]
+		}))
+
+		// Active scanning language
+		ProgrammingLanguage!: "Java" | "CSharp" | "VB" | "Php" | "JavaScript" | "Python" | "ObjectiveC" | "Swift" | "CAndCPlusPlus" | "Go" | "Kotlin" | "Sql"
+
+		// Project name
+		ProjectName!: string
+
+		// Enabled modules
+		ScanModules!: list.UniqueItems() & [..."Configuration" | "Components" | "BlackBox" | "DataFlowAnalysis" | "PatternMatching" | "VulnerableSourceCode"]
+
+		// Skip .gitignore files
+		//
+		// Exclude from scanning the files from the .gitignore file
+		SkipGitIgnoreFiles?: bool
+
+		// Use public analysis method
+		//
+		// Search from available public and protected methods
+		UsePublicAnalysisMethod?: bool
+
+		// Use SAST rules
+		//
+		// Enable SAST Analysis rules
+		UseSastRules?: bool
+
+		// Use custom PM rules
+		//
+		// Enable custom PM rules
+		UseCustomPmRules?: bool
+
+		// Use security policies
+		//
+		// Check for compliance with the security policy
+		UseSecurityPolicies?: bool
+
+		// Download dependencies
+		DownloadDependencies?: null | bool
+	})
+}

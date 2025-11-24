@@ -1,0 +1,161 @@
+// Schema for bundleconfig.json files
+package mypackage
+
+import "strings"
+
+#Bundleconfig: {
+	@jsonschema(schema="http://json-schema.org/draft-04/schema#")
+	@jsonschema(id="https://json.schemastore.org/bundleconfig.json")
+	[...#bundle]
+
+	#ajaxminBaseSettings: null | bool | number | string | [...] | {
+		// For the multi-line output feature, how many spaces to use when
+		// indenting a block (see outputMode).
+		indentSize?: int
+
+		// SingleLine minifies everything to a single line. MultipleLines
+		// breaks the minified code into multiple lines for easier
+		// reading.
+		outputMode?: "multipleLines" | "singleLine" | "none"
+		...
+	}
+
+	#bundle: matchN(1, [#jsBundle, #cssBundle, #htmlBundle]) & (null | bool | number | string | [...] | {
+		// Set to true to include the output file in the project. Doesn't
+		// work in some Visual Studio project types like ASP.NET Core
+		// applications.
+		includeInProject?: bool
+
+		// One or more relative file names or globbing patterns to bundle.
+		// Example: "scripts/**/*.js"
+		inputFiles!: [...string]
+
+		// Specify options for minification of the output file.
+		minify?: {
+			enabled!: bool
+
+			// Produce a .gz file after minification.
+			gzip?: bool
+			...
+		}
+
+		// The relative path to the desired output file name.
+		outputFileName!: strings.MinRunes(1)
+		...
+	})
+
+	#cssBundle: null | bool | number | string | [...] | {
+		outputFileName?: null | bool | number | =~"\\.css$" | [...] | {
+			...
+		}
+		minify?: #ajaxminBaseSettings & {
+			...
+		} & {
+			// CSS only. If no color names are to be used, set this value to
+			// 'hex'. If a set of colors recognized by all major browser is
+			// okay to use (W3C-strict validation is not required), set this
+			// value to 'major'.
+			colorNames?: "hex" | "major" | "noSwap" | "strict"
+
+			// CSS only. How to treat comments in the code. The default is
+			// 'none', which will strip all comments except 'important'
+			// comments. 'all' will leave all comments, and 'hacks' will only
+			// leave certain known comment-based hacks.
+			commentMode?: "none" | "all" | "hacks" | "important"
+
+			// CSS only. Adjust relative paths inside the url() function.
+			adjustRelativePaths?: bool
+
+			// Forces all rules to be terminated with semicolons if set to
+			// true.
+			termSemicolons?: bool
+			...
+		}
+		...
+	}
+
+	#htmlBundle: null | bool | number | string | [...] | {
+		outputFileName?: null | bool | number | =~"\\.(html|htm)$" | [...] | {
+			...
+		}
+		minify?: {
+			// HTML only. Remove values from boolean attributes.
+			collapseBooleanAttributes?: bool
+
+			// HTML only. Indicating whether to collapse whitespaces.
+			collapseWhitespace?: bool
+
+			// HTML only. Indicating whether the parsing is occurring on an
+			// HTML fragment, to avoid creating missing tags (like html,
+			// body, head).
+			isFragmentOnly?: bool
+
+			// HTML only. Indicating whether to keep one space when
+			// collapsing.
+			keepOneSpaceWhenCollapsing?: bool
+
+			// HTML only. Minify CSS code in style tags.
+			minifyEmbeddedCssCode?: bool
+
+			// HTML only. Minify JS code in script tags.
+			minifyEmbeddedJsCode?: bool
+
+			// HTML only. Minify CSS code in style attributes.
+			minifyInlineCssCode?: bool
+
+			// HTML only. Preserve case of tag and attribute names.
+			preserveCase?: bool
+
+			// HTML only. Remove all HTML comments except conditional,
+			// noindex, Knockout.js containerless comments and Angular.js
+			// comment directives.
+			removeHtmlComments?: bool
+
+			// HTML only. Remove optional end tags.
+			removeOptionalEndTags?: bool
+
+			// HTML only. Indicating whether to remove quoted attributes when
+			// possible.
+			removeQuotedAttributes?: bool
+			...
+		}
+		...
+	}
+
+	#jsBundle: null | bool | number | string | [...] | {
+		outputFileName?: null | bool | number | =~"\\.js$" | [...] | {
+			...
+		}
+
+		// JavaScript only. Set to true to produce a source map.
+		sourceMap?: bool
+
+		// JavaScript only. Sets a root path for source maps.
+		sourceMapRootPath?: string
+		minify?: #ajaxminBaseSettings & {
+			...
+		} & {
+			// JavaScript only. Gets or sets a flag indicating whether to
+			// always escape non-ASCII characters as \uXXXX or to let the
+			// output encoding object handle that via the JsEncoderFallback
+			// object for the specified output encoding format.
+			alwaysEscapeNonAscii?: bool
+
+			// JavaScript only.
+			evalTreatment?: "ignore" | "makeAllSafe" | "makeImmediateSafe"
+
+			// JavaScript only.
+			preserveImportantComments?: bool
+
+			// JavaScript only. Controls if local variables should be
+			// shortened.
+			renameLocals?: bool
+
+			// Forces all rules to be terminated with semicolons if set to
+			// true.
+			termSemicolons?: bool
+			...
+		}
+		...
+	}
+}

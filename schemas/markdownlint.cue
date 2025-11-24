@@ -1,0 +1,5 @@
+package mypackage
+
+#Markdownlint: {
+	$ref: "https://raw.githubusercontent.com/DavidAnson/markdownlint/main/schema/markdownlint-config-schema.json"
+}

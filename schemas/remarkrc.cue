@@ -1,0 +1,76 @@
+// JSON schema for .remarkrc
+package mypackage
+
+#Remarkrc: {
+	@jsonschema(schema="http://json-schema.org/draft-04/schema#")
+	@jsonschema(id="https://json.schemastore.org/remarkrc.json")
+	close({
+		// The plugins field, related to plugins in options, has either an
+		// array of plugin names (or paths) or plugin–options tuples, or
+		// an object mapping plugins to their options.
+		// Plugin options can be false, which specifies that a plugin
+		// should not be used. In all other cases, they are treated as an
+		// object, and merged by the cascade. Thus, it's possible to
+		// specify part of the options from one configuration file, and
+		// overwrite or extend it from another file.
+		plugins?: matchN(1, [[...matchN(1, [string, [string, ...]])], {
+			...
+		}])
+		settings?: close({
+			// Marker to use to for bullets of items in unordered lists.
+			bullet?: "*" | "+" | "-"
+
+			// Whether to add the same number of number signs (#) at the end
+			// of an ATX heading as the opening sequence.
+			closeAtx?: bool
+
+			// Marker to use to serialize emphasis.
+			emphasis?: "*" | "_"
+
+			// Marker to use to serialize fenced code.
+			fence?: "`" | "~"
+
+			// Whether to use fenced code always. The default is to fenced
+			// code if there is a language defined, if the code is empty, or
+			// if it starts or ends in empty lines
+			fences?: bool
+
+			// Whether to increment the value of bullets of items in ordered
+			// lists.
+			incrementListMarker?: bool
+
+			// Whether to indent the content of list items with the size of
+			// the bullet plus one space (when 'one') or a tab stop ('tab'),
+			// or depending on the item and its parent list ('mixed', uses
+			// 'one' if the item and list are tight and 'tab' otherwise)
+			listItemIndent?: "one" | "tab" | "mixed"
+
+			// Marker to use to serialize titles.
+			quote?: "\"" | "'"
+
+			// Whether to use resource links ([text](url)) always. The default
+			// is to use autolinks (<https://example.com>) when possible.
+			resourceLink?: bool
+
+			// Marker to use for thematic breaks.
+			rule?: "*" | "-" | "_"
+
+			// Number of markers to use for thematic breaks.
+			ruleRepetition?: int & >=3
+
+			// Whether to add spaces between markers in thematic breaks.
+			ruleSpaces?: bool
+
+			// Whether to use setext headings when possible. Setext headings
+			// are not possible for headings with a rank more than 2 or when
+			// they're empty.
+			setext?: bool
+
+			// Marker to use to serialize strong.
+			strong?: "*" | "_"
+
+			// Whether to join definitions w/o a blank line.
+			tightDefinitions?: bool
+		})
+	})
+}

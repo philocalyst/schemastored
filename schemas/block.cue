@@ -1,0 +1,5 @@
+package mypackage
+
+#Block: {
+	$ref: "https://raw.githubusercontent.com/WordPress/gutenberg/trunk/schemas/json/block.json"
+}
